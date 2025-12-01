@@ -1,0 +1,26 @@
+    1  yum install docker -y
+    2  systemctl start docker
+    3  docker
+    4  vim index.html
+            employee details table
+    5  pwd
+    6  cat index.html
+    7  vim Dockerfile
+         ARG NGINX_VERSION=latest
+FROM nginx:${NGINX_VERSION}
+COPY index.html /usr/share/nginx/html/index.html
+WORKDIR /usr/share/nginx/html
+CMD ["nginx","-g","daemon off;"]
+EXPOSE 80
+    8  ll
+    9  docker images
+   10  docker ps
+   11  docker build -t webapp .
+   12  docker run -itd --name myapp -p 80:80 webapp
+   13  docker images
+   14  vim Dockerfile
+   15  docker build -t webapp .
+   16  docker run -itd --name myapp -p 80:80 webapp
+   17  docker images
+   18  docker ps
+   19  history

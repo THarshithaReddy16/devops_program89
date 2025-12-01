@@ -1,0 +1,53 @@
+index.html
+
+registration form
+
+Dckerfile Copy from GitHub
+ git -v
+git init
+git add *
+git commit -m ""
+git remote add""
+git push origin master
+
+
+go to Jenkins -> manage jenkins->plugin-> docker plugin->docker pipeline
+
+got to job->pipeline script
+
+pipeline {
+    agent any
+
+    stages {
+        stage('Clone Repository') {
+            steps {
+                git 'https://github.com/THarshithaReddy16/docker123.git'
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                sh 'docker build -t mywebsite .'
+            }
+        }
+
+        stage('Run Docker Container') {
+            steps {
+                sh '''
+                docker rm -f myapp || true
+                docker run -d -p 80:80 --name myapp mywebsite
+                '''
+            }
+        }
+    }
+}
+
+
+sudo usermod -aG docker Jenkins
+sudo -usermod -aG root Jenkins
+
+build now
+
+
+
+build now
